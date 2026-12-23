@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://qfunmvjo5wkx" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://cvav682mexrab" path="res://tileset.png" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://d1lx8se476ok1" path="res://snowflake.png" id="4_jyhfs"]
+[ext_resource type="FontFile" uid="uid://drcd0r1g1mi6g" path="res://flappy-bird.ttf" id="5_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nj241"]
 texture = ExtResource("2_sugp2")
@@ -69,8 +70,9 @@ anchor_right = 1.0
 offset_top = 70.0
 offset_bottom = 137.0
 grow_horizontal = 2
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 48
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 72
 text = "0"
 horizontal_alignment = 1
 
@@ -80,8 +82,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 72
 text = "space to jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
