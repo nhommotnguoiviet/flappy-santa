@@ -1,6 +1,7 @@
 extends Node
 
 const icicles_scene = preload("res://scenes/icicles.tscn")
+const moving_icicles_scene = preload("res://scenes/moving_icicles.tscn")
 
 const SPACING = 450.0
 const SPAWN_AHEAD = 1500.0
@@ -18,12 +19,15 @@ var can_restart = false
 @onready var borders = $Borders
 @onready var score_label = $UI/ScoreLabel
 @onready var message_label = $UI/MessageLabel
+@onready var snowflake: GPUParticles2D = $Snowflake
 
 func _ready() -> void:
 	player.died.connect(_on_player_died)
+	snowflake.emitting = true
 
 func _process(_delta: float) -> void:
 	borders.position.x = player.position.x
+	snowflake.position.x = player.position.x
 	
 	if player.started and not game_over:
 		message_label.hide()
@@ -39,11 +43,19 @@ func _process(_delta: float) -> void:
 		get_tree().reload_current_scene()
 
 func spawn_icicles(x: float) -> void:
-	var icicles = icicles_scene.instantiate()
+	var icicles = _get_random_icicle_scene().instantiate()
 	icicles.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
 	icicles.scored.connect(_on_scored)
 	add_child(icicles)
 	icicle_list.append(icicles)
+
+func _get_random_icicle_scene() -> PackedScene:
+	var roll = randf()
+	if roll < 0.25:
+		return moving_icicles_scene
+	else:
+		return icicles_scene
+	
 
 func _on_scored() -> void:
 	score += 1

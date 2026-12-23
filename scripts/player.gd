@@ -9,6 +9,8 @@ const FLAP_STRENGTH = -500.0
 var started = false
 var alive = true
 
+@onready var sfx: AudioStreamPlayer = $sfx
+
 func _physics_process(delta: float) -> void:
 	if not alive:
 		return
@@ -16,6 +18,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = FLAP_STRENGTH
 		started = true
+		sfx.play()
 	
 	if not started:
 		return
