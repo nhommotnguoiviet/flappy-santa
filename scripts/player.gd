@@ -11,14 +11,15 @@ var alive = true
 
 @onready var sfx: AudioStreamPlayer = $sfx
 
-func _physics_process(delta: float) -> void:
-	if not alive:
-		return
-	
-	if Input.is_action_just_pressed("jump"):
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
 		velocity.y = FLAP_STRENGTH
 		started = true
 		sfx.play()
+
+func _physics_process(delta: float) -> void:
+	if not alive:
+		return
 	
 	if not started:
 		return

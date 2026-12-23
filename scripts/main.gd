@@ -22,6 +22,7 @@ var can_restart = false
 @onready var snowflake: GPUParticles2D = $Snowflake
 
 func _ready() -> void:
+	score_label.text = "HS: " + str(Data.high_score)
 	player.died.connect(_on_player_died)
 	snowflake.emitting = true
 
@@ -41,6 +42,9 @@ func _process(_delta: float) -> void:
 	
 	if can_restart and Input.is_action_just_pressed("jump"):
 		get_tree().reload_current_scene()
+	
+	if player.started:
+		score_label.text = str(score)
 
 func spawn_icicles(x: float) -> void:
 	var icicles = _get_random_icicle_scene().instantiate()
@@ -55,11 +59,12 @@ func _get_random_icicle_scene() -> PackedScene:
 		return moving_icicles_scene
 	else:
 		return icicles_scene
-	
 
 func _on_scored() -> void:
 	score += 1
 	score_label.text = str(score)
+	if score > Data.high_score:
+		Data.high_score = score
 
 func _on_player_died() -> void:
 	game_over = true
