@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bnn26ej4tfak5"]
+
+[ext_resource type="Script" uid="uid://b0yolqdbki7i8" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://b48wd7bj3lugd" path="res://flappy-bird.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(56, 80)
+
+[node name="Player" type="CharacterBody2D" unique_id=1123357462]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=452530074]
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=49271445]
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=656435222]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
