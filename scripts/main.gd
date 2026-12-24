@@ -68,6 +68,7 @@ func _on_scored() -> void:
 
 func _on_player_died() -> void:
 	game_over = true
+	Data.save_game()
 	message_label.text = "oh dear, you've lost all your presents :(\npress space to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
